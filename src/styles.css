@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: #f4efe7;
+    color: #171412;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-black uppercase tracking-[0.22em] text-clay;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ink px-5 text-sm font-black text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-burgundy;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-ink/15 bg-white/75 px-5 text-sm font-black text-ink transition hover:-translate-y-0.5 hover:bg-white;
+  }
+
+  .btn-light {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-white px-5 text-sm font-black text-ink transition hover:-translate-y-0.5;
+  }
+}
+
+@layer utilities {
+  .hero-copy {
+    animation: hero-copy-in 760ms ease-out both;
+  }
+
+  .hero-image-wrap {
+    animation: hero-panel-in 900ms ease-out both;
+  }
+
+  .hero-image {
+    animation: hero-ken-burns 9s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+
+  .hero-stats {
+    animation: hero-stats-in 900ms ease-out 260ms both;
+  }
+
+  .whatsapp-float {
+    animation: whatsapp-pop 520ms ease-out 650ms both, whatsapp-pulse 2.6s ease-in-out 1.4s infinite;
+  }
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes hero-stats-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes whatsapp-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes whatsapp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 18px 38px rgba(23, 20, 18, 0.24);
+  }
+  50% {
+    box-shadow: 0 18px 46px rgba(127, 23, 63, 0.34);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-image-wrap,
+  .hero-image,
+  .hero-stats,
+  .whatsapp-float {
+    animation: none;
+  }
+}
